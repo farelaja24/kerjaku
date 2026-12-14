@@ -1,0 +1,395 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Beranda — KerjaKu</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="0a09b8d299e90a99===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#3013D2',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#4A3CE8',
+        'on-primary-container': '#FFFFFF',
+        'primary-soft': '#E3DFFF',
+        'on-primary-soft': '#100069',
+        'secondary': '#5856A1',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#F2EFFF',
+        'on-secondary-container': '#130B5B',
+        'tertiary': '#7C2800',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#FFEDE7',
+        'on-tertiary-container': '#380D00',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'success': '#006D30',
+        'on-success': '#FFFFFF',
+        'success-container': '#C5FFCA',
+        'on-success-container': '#00210A',
+        'warning': '#9B4500',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFEDE5',
+        'on-warning-container': '#331200',
+        'background': '#F5F3FF',
+        'on-background': '#1B1B24',
+        'surface': '#FCF8FF',
+        'surface-dim': '#DCD8E6',
+        'surface-bright': '#FFFFFF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F6F2FF',
+        'surface-container': '#F0ECFA',
+        'surface-container-high': '#EAE6F4',
+        'surface-container-highest': '#E4E1EE',
+        'on-surface': '#1B1B24',
+        'on-surface-variant': '#5E5D6E',
+        'outline': '#777587',
+        'outline-variant': '#E4E0F5',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        '2xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        '3xl': '32px',
+      },
+      fontFamily: {
+        'display': ['"Afacad Flux"', 'sans-serif'],
+        'headline': ['"Afacad Flux"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'tap': '120ms',
+        'card-enter': '240ms',
+      },
+      transitionDelay: {
+        'tap': '0ms',
+        'card-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'tap': 'ease-out',
+        'card-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Afacad+Flux:wght@500;600;700&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen w-full max-w-md mx-auto bg-gradient-to-b from-primary-soft/60 via-warning-container/30 to-surface px-lg pt-xl pb-32 flex flex-col gap-xl relative">
+
+    <!-- Header -->
+    <header class="flex items-center justify-between gap-md">
+      <div class="flex items-center gap-md">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrD0O1Qe-oeyVZYH7m9bENiVTHKVyzepJQDpck1V2atxzR1cReLKFYpekjOQYA4N6750j_HocFiXh_H7iN0mNupkkpnbzrzaSRBeiMyKRkpI7UA9-6C8rcYNlmEsFpVMPh80yRzoEl6Mse3XuCZChm1_YTcaTdaSXGVMvzaiAbOnRrOw3W-lKQ0oex3aYsYRZfO8itMNM9mfAvuFurI64Zw4IzikfqRVd0yiLkn-Od1mKox_" alt="Foto profil Raka Pratama" class="w-11 h-11 rounded-full object-cover border-2 border-surface-container-lowest shadow-sm" data-stitch-original-src="134cfe7b7aafab55===../../images/avatar_user.jpg">
+        <div class="flex flex-col">
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Selamat Pagi</span>
+          <span data-design-text-token="title-md" class="font-body text-title-md text-on-surface">Raka Pratama</span>
+        </div>
+      </div>
+      <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notifikasi jadwal" class="relative inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-container-lowest/90 backdrop-blur-md border border-surface-container-lowest text-on-surface shadow-sm hover:bg-surface-container-low transition-colors duration-tap ease-tap">
+        <span class="material-symbols-outlined text-title-md">notifications</span>
+        <span class="absolute top-2 right-2.5 w-2 h-2 rounded-full bg-primary-container"></span>
+      </button>
+    </header>
+
+    <!-- Hero Bento Card: Perkiraan Gaji & Jam Kerja -->
+    <section aria-label="Ringkasan gaji bulan ini">
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-2xl bg-surface-container-lowest/85 backdrop-blur-md border border-surface-container-lowest p-xl shadow-sm flex flex-col gap-md">
+        <div class="flex items-center justify-between gap-sm">
+          <span data-design-text-token="label-sm" class="font-body text-label-sm uppercase tracking-wider text-on-surface-variant">PERKIRAAN GAJI</span>
+          <a href="../statistik-kerja/StatistikKerja.html" class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-primary-container text-on-primary-container shadow-sm">
+            <span data-design-text-token="label-sm" class="font-body text-label-sm">Des, 2026</span>
+            <span class="material-symbols-outlined text-body-sm" aria-hidden="true">expand_more</span>
+          </a>
+        </div>
+
+        <div class="flex items-end justify-between gap-md">
+          <div class="flex flex-col gap-xs">
+            <h1 data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-on-surface tabular-nums">Rp 3.979.430</h1>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">130,0 jam × Rp 30.611/jam</p>
+          </div>
+          <div class="flex flex-col items-end gap-xs shrink-0">
+            <div class="inline-flex items-center gap-xs px-sm py-xs rounded-md bg-secondary-container text-primary">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">schedule</span>
+              <span data-design-text-token="label-sm" class="font-body text-label-sm tabular-nums">18 shift</span>
+            </div>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">tercatat</span>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between pt-xs border-t border-outline-variant/50">
+          <span data-design-text-token="label-sm" class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-success-container/70 text-on-success-container font-body text-label-sm tabular-nums">
+            <span class="material-symbols-outlined text-body-sm" aria-hidden="true">trending_up</span>
+            +14,5 jam dari Nov, 2026
+          </span>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">Sisa Hemat 54%</span>
+        </div>
+      </article>
+    </section>
+
+    <!-- 4 Quick Action Tiles -->
+    <section aria-label="Aksi cepat" class="grid grid-cols-4 gap-md">
+      <a href="../jadwal-kerja/JadwalKerja.html?action=scan" class="flex flex-col items-center gap-xs group">
+        <div class="w-full aspect-square rounded-xl bg-surface-container-lowest/85 backdrop-blur-md border border-surface-container-lowest shadow-sm flex items-center justify-center group-hover:bg-surface-container-lowest transition-colors duration-tap ease-tap">
+          <div class="w-10 h-10 rounded-full bg-primary-soft text-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-md">document_scanner</span>
+          </div>
+        </div>
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface text-center">Scan Foto</span>
+      </a>
+
+      <button type="button" id="openShiftModalBtn" class="flex flex-col items-center gap-xs group">
+        <div class="w-full aspect-square rounded-xl bg-surface-container-lowest/85 backdrop-blur-md border border-surface-container-lowest shadow-sm flex items-center justify-center group-hover:bg-surface-container-lowest transition-colors duration-tap ease-tap">
+          <div class="w-10 h-10 rounded-full bg-success-container text-on-success-container flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-md">edit_calendar</span>
+          </div>
+        </div>
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface text-center">Buat Jadwal</span>
+      </button>
+
+      <a href="../statistik-kerja/StatistikKerja.html" class="flex flex-col items-center gap-xs group">
+        <div class="w-full aspect-square rounded-xl bg-surface-container-lowest/85 backdrop-blur-md border border-surface-container-lowest shadow-sm flex items-center justify-center group-hover:bg-surface-container-lowest transition-colors duration-tap ease-tap">
+          <div class="w-10 h-10 rounded-full bg-warning-container text-on-warning-container flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-md">bar_chart</span>
+          </div>
+        </div>
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface text-center">Statistik</span>
+      </a>
+
+      <a href="../keuangan/Keuangan.html" class="flex flex-col items-center gap-xs group">
+        <div class="w-full aspect-square rounded-xl bg-surface-container-lowest/85 backdrop-blur-md border border-surface-container-lowest shadow-sm flex items-center justify-center group-hover:bg-surface-container-lowest transition-colors duration-tap ease-tap">
+          <div class="w-10 h-10 rounded-full bg-surface-container-high text-on-surface flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-md">account_balance_wallet</span>
+          </div>
+        </div>
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface text-center">Keuangan</span>
+      </a>
+    </section>
+
+    <!-- Upcoming & Recent Shifts -->
+    <section aria-label="Jadwal kerja terdekat" class="flex flex-col gap-md">
+      <div class="flex items-center justify-between gap-sm">
+        <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Jadwal Kerja Terdekat</h2>
+        <a href="../jadwal-kerja/JadwalKerja.html" class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-primary-container text-on-primary-container shadow-sm">
+          <span data-design-text-token="label-sm" class="font-body text-label-sm">Lihat semua</span>
+          <span class="material-symbols-outlined text-body-sm" aria-hidden="true">chevron_right</span>
+        </a>
+      </div>
+
+      <div id="shiftList" class="flex flex-col gap-md">
+        <!-- Shift 1 -->
+        <a href="../jadwal-kerja/JadwalKerja.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="rounded-xl bg-surface-container-lowest/90 backdrop-blur-md border border-surface-container-lowest p-lg shadow-sm flex items-center justify-between gap-md hover:bg-surface-container-lowest transition-colors duration-tap ease-tap">
+          <div class="flex items-center gap-md min-w-0">
+            <div class="w-11 h-11 rounded-md bg-primary-soft text-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-title-md">wb_sunny</span>
+            </div>
+            <div class="flex flex-col gap-xs min-w-0">
+              <div class="flex items-center gap-sm flex-wrap">
+                <span data-design-text-token="title-md" class="font-body text-title-md text-on-surface">Shift Pagi</span>
+                <span data-design-text-token="label-sm" class="px-sm py-xs rounded-sm bg-warning-container text-on-warning-container font-body text-label-sm">HARI INI</span>
+              </div>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">08:00 – 16:30 • 8,5 jam</span>
+            </div>
+          </div>
+          <div class="flex flex-col items-end shrink-0">
+            <span data-design-text-token="label-lg" class="font-body text-label-lg text-on-surface tabular-nums">Rp 260.194</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">estimasi</span>
+          </div>
+        </a>
+
+        <!-- Shift 2 -->
+        <a href="../jadwal-kerja/JadwalKerja.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="rounded-xl bg-surface-container-lowest/90 backdrop-blur-md border border-surface-container-lowest p-lg shadow-sm flex items-center justify-between gap-md hover:bg-surface-container-lowest transition-colors duration-tap ease-tap">
+          <div class="flex items-center gap-md min-w-0">
+            <div class="w-11 h-11 rounded-md bg-success-container text-on-success-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-title-md">partly_cloudy_day</span>
+            </div>
+            <div class="flex flex-col gap-xs min-w-0">
+              <div class="flex items-center gap-sm flex-wrap">
+                <span data-design-text-token="title-md" class="font-body text-title-md text-on-surface">Shift Siang</span>
+                <span data-design-text-token="label-sm" class="px-sm py-xs rounded-sm bg-secondary-container text-on-secondary-container font-body text-label-sm">BESOK</span>
+              </div>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">13:00 – 21:00 • 8,0 jam</span>
+            </div>
+          </div>
+          <div class="flex flex-col items-end shrink-0">
+            <span data-design-text-token="label-lg" class="font-body text-label-lg text-on-surface tabular-nums">Rp 244.888</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">estimasi</span>
+          </div>
+        </a>
+
+        <!-- Shift 3 -->
+        <a href="../jadwal-kerja/JadwalKerja.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="rounded-xl bg-surface-container-lowest/90 backdrop-blur-md border border-surface-container-lowest p-lg shadow-sm flex items-center justify-between gap-md hover:bg-surface-container-lowest transition-colors duration-tap ease-tap">
+          <div class="flex items-center gap-md min-w-0">
+            <div class="w-11 h-11 rounded-md bg-primary-soft text-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-title-md">wb_sunny</span>
+            </div>
+            <div class="flex flex-col gap-xs min-w-0">
+              <div class="flex items-center gap-sm flex-wrap">
+                <span data-design-text-token="title-md" class="font-body text-title-md text-on-surface">Shift Pagi</span>
+                <span data-design-text-token="label-sm" class="px-sm py-xs rounded-sm bg-surface-container text-on-surface-variant font-body text-label-sm">16 DES</span>
+              </div>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">08:00 – 16:00 • 8,0 jam</span>
+            </div>
+          </div>
+          <div class="flex flex-col items-end shrink-0">
+            <span data-design-text-token="label-lg" class="font-body text-label-lg text-on-surface tabular-nums">Rp 244.888</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">estimasi</span>
+          </div>
+        </a>
+
+      </div>
+    </section>
+
+    <!-- Floating Frosted Bottom Navigation -->
+    <nav aria-label="Navigasi utama" class="fixed bottom-4 left-1/2 -translate-x-1/2 w-[calc(100%-32px)] max-w-[358px] z-40">
+      <div class="rounded-full bg-surface-container-lowest/90 backdrop-blur-xl border border-surface-container-lowest shadow-lg px-lg py-sm flex items-center justify-between">
+        <a href="Beranda.html" aria-current="page" class="w-11 h-11 rounded-full bg-primary-soft text-primary flex items-center justify-center" aria-label="Beranda">
+          <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;">home</span>
+        </a>
+        <a href="../jadwal-kerja/JadwalKerja.html" class="w-11 h-11 rounded-full text-on-surface-variant hover:text-on-surface flex items-center justify-center transition-colors duration-tap ease-tap" aria-label="Jadwal Kerja">
+          <span class="material-symbols-outlined text-title-md">calendar_month</span>
+        </a>
+        <button type="button" id="fabAddBtn" class="w-12 h-12 rounded-full bg-primary-container text-on-primary-container shadow-md flex items-center justify-center hover:bg-primary active:scale-95 transition-transform duration-tap ease-tap" aria-label="Catat jam kerja baru">
+          <span class="material-symbols-outlined text-headline-md">add</span>
+        </button>
+        <a href="../statistik-kerja/StatistikKerja.html" class="w-11 h-11 rounded-full text-on-surface-variant hover:text-on-surface flex items-center justify-center transition-colors duration-tap ease-tap" aria-label="Statistik">
+          <span class="material-symbols-outlined text-title-md">bar_chart</span>
+        </a>
+        <a href="../keuangan/Keuangan.html" class="w-11 h-11 rounded-full text-on-surface-variant hover:text-on-surface flex items-center justify-center transition-colors duration-tap ease-tap" aria-label="Keuangan">
+          <span class="material-symbols-outlined text-title-md">account_balance_wallet</span>
+        </a>
+      </div>
+    </nav>
+
+    <!-- Interactive Modal: Hitung & Tambah Jam Kerja -->
+    <div id="shiftModal" hidden class="fixed inset-0 z-50 bg-on-surface/30 backdrop-blur-sm flex items-end justify-center p-lg">
+      <div class="w-full max-w-md rounded-2xl bg-surface-container-lowest p-xl shadow-xl flex flex-col gap-lg border border-outline-variant">
+        <div class="flex items-center justify-between">
+          <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Catat Jam Kerja</h3>
+          <button type="button" id="closeShiftModalBtn" class="w-8 h-8 rounded-full bg-surface-container text-on-surface flex items-center justify-center" aria-label="Tutup">
+            <span class="material-symbols-outlined text-body-md">close</span>
+          </button>
+        </div>
+        <div class="grid grid-cols-2 gap-md">
+          <label class="flex flex-col gap-xs">
+            <span data-design-text-token="label-sm" class="font-body text-label-sm text-on-surface-variant">Jam Masuk</span>
+            <input id="startTimeInput" type="time" value="08:00" class="rounded-md border border-outline-variant bg-surface-container-low px-md py-sm font-mono text-mono-sm text-on-surface">
+          </label>
+          <label class="flex flex-col gap-xs">
+            <span data-design-text-token="label-sm" class="font-body text-label-sm text-on-surface-variant">Jam Pulang</span>
+            <input id="endTimeInput" type="time" value="16:30" class="rounded-md border border-outline-variant bg-surface-container-low px-md py-sm font-mono text-mono-sm text-on-surface">
+          </label>
+        </div>
+        <div class="rounded-xl bg-secondary-container p-md flex items-center justify-between">
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-secondary-container">Perkiraan Gaji (@ Rp 30.611/jam)</span>
+          <span id="calcPreview" data-design-text-token="title-md" class="font-body text-title-md text-primary tabular-nums">Rp 260.194</span>
+        </div>
+        <button type="button" id="saveShiftBtn" class="w-full py-md rounded-full bg-primary-container text-on-primary-container font-body text-label-lg shadow-sm hover:bg-primary">
+          Simpan ke Rekap Bulan Ini
+        </button>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      const RATE = 30611;
+      const modal = document.getElementById('shiftModal');
+      const openBtns = [document.getElementById('openShiftModalBtn'), document.getElementById('fabAddBtn')];
+      const closeBtn = document.getElementById('closeShiftModalBtn');
+      const startInput = document.getElementById('startTimeInput');
+      const endInput = document.getElementById('endTimeInput');
+      const calcPreview = document.getElementById('calcPreview');
+      const saveBtn = document.getElementById('saveShiftBtn');
+      const shiftList = document.getElementById('shiftList');
+
+      function updateCalc() {
+        const [sh, sm] = startInput.value.split(':').map(Number);
+        const [eh, em] = endInput.value.split(':').map(Number);
+        let diffMins = (eh * 60 + em) - (sh * 60 + sm);
+        if (diffMins < 0) diffMins += 24 * 60;
+        const hours = diffMins / 60;
+        const pay = Math.round(hours * RATE);
+        calcPreview.textContent = 'Rp ' + pay.toLocaleString('id-ID') + ' (' + hours.toFixed(1).replace('.', ',') + ' jam)';
+        return { hours, pay };
+      }
+
+      openBtns.forEach(btn => btn && btn.addEventListener('click', () => {
+        updateCalc();
+        modal.hidden = false;
+      }));
+      closeBtn && closeBtn.addEventListener('click', () => { modal.hidden = true; });
+      startInput && startInput.addEventListener('input', updateCalc);
+      endInput && endInput.addEventListener('input', updateCalc);
+
+      saveBtn && saveBtn.addEventListener('click', () => {
+        const { hours, pay } = updateCalc();
+        const card = document.createElement('a');
+        card.href = '../jadwal-kerja/JadwalKerja.html';
+        card.className = 'rounded-xl bg-surface-container-lowest/90 backdrop-blur-md border border-primary-soft p-lg shadow-sm flex items-center justify-between gap-md';
+        card.innerHTML = `
+          <div class="flex items-center gap-md min-w-0">
+            <div class="w-11 h-11 rounded-md bg-primary-soft text-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-title-md">check_circle</span>
+            </div>
+            <div class="flex flex-col gap-xs min-w-0">
+              <div class="flex items-center gap-sm flex-wrap">
+                <span class="font-body text-title-md text-on-surface">Shift Baru</span>
+                <span class="px-sm py-xs rounded-sm bg-success-container text-on-success-container font-body text-label-sm">TERSIMPAN</span>
+              </div>
+              <span class="font-body text-body-sm text-on-surface-variant tabular-nums">${startInput.value} – ${endInput.value} • ${hours.toFixed(1).replace('.', ',')} jam</span>
+            </div>
+          </div>
+          <div class="flex flex-col items-end shrink-0">
+            <span class="font-body text-label-lg text-on-surface tabular-nums">Rp ${pay.toLocaleString('id-ID')}</span>
+            <span class="font-body text-body-sm text-on-surface-variant">estimasi</span>
+          </div>
+        `;
+        shiftList.prepend(card);
+        modal.hidden = true;
+      });
+    })();
+  </script>
+
+
+</body></html>

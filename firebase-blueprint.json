@@ -1,0 +1,252 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Pengaturan profil dan target kerja/tabungan pengguna KerjaKu.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "hourlyRate": {
+          "type": "number"
+        },
+        "monthlyTargetHours": {
+          "type": "number"
+        },
+        "monthlySavingTarget": {
+          "type": "number"
+        },
+        "avatarPreset": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "hourlyRate",
+        "monthlyTargetHours",
+        "monthlySavingTarget",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "WorkShift": {
+      "title": "WorkShift",
+      "description": "Catatan jadwal atau shift kerja harian pengguna.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "date": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "monthKey": {
+          "type": "string",
+          "minLength": 7,
+          "maxLength": 7,
+          "pattern": "^\\d{4}-\\d{2}$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "shiftType": {
+          "type": "string",
+          "enum": ["pagi", "siang", "malam", "custom"]
+        },
+        "startTime": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 5,
+          "pattern": "^\\d{2}:\\d{2}$"
+        },
+        "endTime": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 5,
+          "pattern": "^\\d{2}:\\d{2}$"
+        },
+        "hours": {
+          "type": "number"
+        },
+        "hourlyRate": {
+          "type": "number"
+        },
+        "estimatedPay": {
+          "type": "number"
+        },
+        "source": {
+          "type": "string",
+          "enum": ["manual", "scan", "seed"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "date",
+        "monthKey",
+        "title",
+        "shiftType",
+        "startTime",
+        "endTime",
+        "hours",
+        "hourlyRate",
+        "estimatedPay",
+        "source",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "FinanceTransaction": {
+      "title": "FinanceTransaction",
+      "description": "Catatan uang masuk dan keluar bulanan pengguna.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "monthKey": {
+          "type": "string",
+          "minLength": 7,
+          "maxLength": 7,
+          "pattern": "^\\d{4}-\\d{2}$"
+        },
+        "date": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "type": {
+          "type": "string",
+          "enum": ["in", "out"]
+        },
+        "category": {
+          "type": "string",
+          "enum": ["gaji", "belanja", "transport", "tagihan", "tabungan", "lainnya"]
+        },
+        "amount": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "monthKey",
+        "date",
+        "title",
+        "type",
+        "category",
+        "amount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ScanLog": {
+      "title": "ScanLog",
+      "description": "Riwayat analisis foto jadwal kerja.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "monthKey": {
+          "type": "string",
+          "minLength": 7,
+          "maxLength": 7,
+          "pattern": "^\\d{4}-\\d{2}$"
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "detectedCount": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "monthKey",
+        "summary",
+        "detectedCount",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Dokumen profil dan pengaturan tarif kerja per pengguna."
+    },
+    "/users/{userId}/shifts/{shiftId}": {
+      "schema": { "$ref": "#/entities/WorkShift" },
+      "description": "Subkoleksi catatan shift kerja milik pengguna."
+    },
+    "/users/{userId}/transactions/{transactionId}": {
+      "schema": { "$ref": "#/entities/FinanceTransaction" },
+      "description": "Subkoleksi transaksi uang masuk dan keluar milik pengguna."
+    },
+    "/users/{userId}/scanLogs/{scanId}": {
+      "schema": { "$ref": "#/entities/ScanLog" },
+      "description": "Subkoleksi riwayat pindai foto jadwal kerja milik pengguna."
+    }
+  }
+}

@@ -1,0 +1,324 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global Safety Net: Default Deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function parentUserExists(userId) {
+      return exists(/databases/$(database)/documents/users/$(userId));
+    }
+
+    function isValidUserProfile(data, userId) {
+      return data.keys().hasAll([
+          'userId',
+          'displayName',
+          'hourlyRate',
+          'monthlyTargetHours',
+          'monthlySavingTarget',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'userId',
+          'displayName',
+          'hourlyRate',
+          'monthlyTargetHours',
+          'monthlySavingTarget',
+          'avatarPreset',
+          'createdAt',
+          'updatedAt'
+        ])
+        && isValidId(data.userId)
+        && data.userId == userId
+        && data.userId == request.auth.uid
+        && data.displayName is string
+        && data.displayName.size() >= 1
+        && data.displayName.size() <= 80
+        && data.hourlyRate is number
+        && data.hourlyRate >= 0
+        && data.hourlyRate <= 10000000
+        && data.monthlyTargetHours is number
+        && data.monthlyTargetHours >= 1
+        && data.monthlyTargetHours <= 744
+        && data.monthlySavingTarget is number
+        && data.monthlySavingTarget >= 0
+        && data.monthlySavingTarget <= 1000000000
+        && (!('avatarPreset' in data) || (
+          data.avatarPreset is string
+          && data.avatarPreset.size() >= 1
+          && data.avatarPreset.size() <= 32
+          && data.avatarPreset.matches('^[a-zA-Z0-9_\\-]+$')
+        ))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidShift(data, userId) {
+      return data.keys().hasAll([
+          'ownerId',
+          'date',
+          'monthKey',
+          'title',
+          'shiftType',
+          'startTime',
+          'endTime',
+          'hours',
+          'hourlyRate',
+          'estimatedPay',
+          'source',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId',
+          'date',
+          'monthKey',
+          'title',
+          'shiftType',
+          'startTime',
+          'endTime',
+          'hours',
+          'hourlyRate',
+          'estimatedPay',
+          'source',
+          'createdAt',
+          'updatedAt'
+        ])
+        && isValidId(data.ownerId)
+        && data.ownerId == userId
+        && data.ownerId == request.auth.uid
+        && data.date is string
+        && data.date.size() == 10
+        && data.date.matches('^\\d{4}-\\d{2}-\\d{2}$')
+        && data.monthKey is string
+        && data.monthKey.size() == 7
+        && data.monthKey.matches('^\\d{4}-\\d{2}$')
+        && data.title is string
+        && data.title.size() >= 1
+        && data.title.size() <= 60
+        && data.shiftType in ['pagi', 'siang', 'malam', 'custom']
+        && data.startTime is string
+        && data.startTime.size() == 5
+        && data.startTime.matches('^\\d{2}:\\d{2}$')
+        && data.endTime is string
+        && data.endTime.size() == 5
+        && data.endTime.matches('^\\d{2}:\\d{2}$')
+        && data.hours is number
+        && data.hours > 0
+        && data.hours <= 24
+        && data.hourlyRate is number
+        && data.hourlyRate >= 0
+        && data.hourlyRate <= 10000000
+        && data.estimatedPay is number
+        && data.estimatedPay >= 0
+        && data.estimatedPay <= 240000000
+        && data.source in ['manual', 'scan', 'seed']
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidTransaction(data, userId) {
+      return data.keys().hasAll([
+          'ownerId',
+          'monthKey',
+          'date',
+          'title',
+          'type',
+          'category',
+          'amount',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId',
+          'monthKey',
+          'date',
+          'title',
+          'type',
+          'category',
+          'amount',
+          'createdAt',
+          'updatedAt'
+        ])
+        && isValidId(data.ownerId)
+        && data.ownerId == userId
+        && data.ownerId == request.auth.uid
+        && data.monthKey is string
+        && data.monthKey.size() == 7
+        && data.monthKey.matches('^\\d{4}-\\d{2}$')
+        && data.date is string
+        && data.date.size() == 10
+        && data.date.matches('^\\d{4}-\\d{2}-\\d{2}$')
+        && data.title is string
+        && data.title.size() >= 1
+        && data.title.size() <= 80
+        && data.type in ['in', 'out']
+        && data.category in ['gaji', 'belanja', 'transport', 'tagihan', 'tabungan', 'lainnya']
+        && data.amount is number
+        && data.amount > 0
+        && data.amount <= 1000000000
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidScanLog(data, userId) {
+      return data.keys().hasAll([
+          'ownerId',
+          'monthKey',
+          'summary',
+          'detectedCount',
+          'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId',
+          'monthKey',
+          'summary',
+          'detectedCount',
+          'createdAt'
+        ])
+        && isValidId(data.ownerId)
+        && data.ownerId == userId
+        && data.ownerId == request.auth.uid
+        && data.monthKey is string
+        && data.monthKey.size() == 7
+        && data.monthKey.matches('^\\d{4}-\\d{2}$')
+        && data.summary is string
+        && data.summary.size() >= 1
+        && data.summary.size() <= 200
+        && data.detectedCount is number
+        && data.detectedCount >= 0
+        && data.detectedCount <= 31
+        && data.createdAt is timestamp;
+    }
+
+    match /users/{userId} {
+      allow get: if isValidId(userId) && isOwner(userId);
+      allow list: if false;
+      allow create: if isValidId(userId)
+        && isOwner(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(userId)
+        && isOwner(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().userId == existing().userId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'displayName',
+          'hourlyRate',
+          'monthlyTargetHours',
+          'monthlySavingTarget',
+          'avatarPreset',
+          'updatedAt'
+        ]);
+      allow delete: if false;
+
+      match /shifts/{shiftId} {
+        allow get: if isValidId(userId) && isValidId(shiftId) && isOwner(userId);
+        allow list: if isValidId(userId)
+          && isOwner(userId)
+          && resource.data.ownerId == request.auth.uid;
+        allow create: if isValidId(userId)
+          && isValidId(shiftId)
+          && isOwner(userId)
+          && isValidShift(incoming(), userId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && parentUserExists(userId);
+        allow update: if isValidId(userId)
+          && isValidId(shiftId)
+          && isOwner(userId)
+          && isValidShift(incoming(), userId)
+          && incoming().ownerId == existing().ownerId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && parentUserExists(userId)
+          && incoming().diff(existing()).affectedKeys().hasOnly([
+            'date',
+            'monthKey',
+            'title',
+            'shiftType',
+            'startTime',
+            'endTime',
+            'hours',
+            'hourlyRate',
+            'estimatedPay',
+            'source',
+            'updatedAt'
+          ]);
+        allow delete: if isValidId(userId) && isValidId(shiftId) && isOwner(userId);
+      }
+
+      match /transactions/{transactionId} {
+        allow get: if isValidId(userId) && isValidId(transactionId) && isOwner(userId);
+        allow list: if isValidId(userId)
+          && isOwner(userId)
+          && resource.data.ownerId == request.auth.uid;
+        allow create: if isValidId(userId)
+          && isValidId(transactionId)
+          && isOwner(userId)
+          && isValidTransaction(incoming(), userId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && parentUserExists(userId);
+        allow update: if isValidId(userId)
+          && isValidId(transactionId)
+          && isOwner(userId)
+          && isValidTransaction(incoming(), userId)
+          && incoming().ownerId == existing().ownerId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && parentUserExists(userId)
+          && incoming().diff(existing()).affectedKeys().hasOnly([
+            'monthKey',
+            'date',
+            'title',
+            'type',
+            'category',
+            'amount',
+            'updatedAt'
+          ]);
+        allow delete: if isValidId(userId) && isValidId(transactionId) && isOwner(userId);
+      }
+
+      match /scanLogs/{scanId} {
+        allow get: if isValidId(userId) && isValidId(scanId) && isOwner(userId);
+        allow list: if isValidId(userId)
+          && isOwner(userId)
+          && resource.data.ownerId == request.auth.uid;
+        allow create: if isValidId(userId)
+          && isValidId(scanId)
+          && isOwner(userId)
+          && isValidScanLog(incoming(), userId)
+          && incoming().createdAt == request.time
+          && parentUserExists(userId);
+        allow update: if false;
+        allow delete: if isValidId(userId) && isValidId(scanId) && isOwner(userId);
+      }
+    }
+  }
+}

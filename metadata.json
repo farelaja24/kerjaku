@@ -1,0 +1,6 @@
+{
+  "name": "KerjaKu",
+  "description": "Aplikasi pencatat jadwal kerja, scan foto shift, statistik gaji, dan keuangan tabungan pribadi.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

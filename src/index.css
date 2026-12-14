@@ -1,0 +1,94 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #3013D2;
+  --color-on-primary: #FFFFFF;
+  --color-primary-container: #4A3CE8;
+  --color-on-primary-container: #FFFFFF;
+  --color-primary-soft: #E3DFFF;
+  --color-on-primary-soft: #100069;
+  --color-secondary: #5856A1;
+  --color-on-secondary: #FFFFFF;
+  --color-secondary-container: #F2EFFF;
+  --color-on-secondary-container: #130B5B;
+  --color-tertiary: #7C2800;
+  --color-on-tertiary: #FFFFFF;
+  --color-tertiary-container: #FFEDE7;
+  --color-on-tertiary-container: #380D00;
+  --color-error: #BA1A1A;
+  --color-on-error: #FFFFFF;
+  --color-error-container: #FFDAD6;
+  --color-on-error-container: #93000A;
+  --color-success: #006D30;
+  --color-on-success: #FFFFFF;
+  --color-success-container: #C5FFCA;
+  --color-on-success-container: #00210A;
+  --color-warning: #9B4500;
+  --color-on-warning: #FFFFFF;
+  --color-warning-container: #FFEDE5;
+  --color-on-warning-container: #331200;
+  --color-background: #F5F3FF;
+  --color-on-background: #1B1B24;
+  --color-surface: #FCF8FF;
+  --color-surface-dim: #DCD8E6;
+  --color-surface-bright: #FFFFFF;
+  --color-surface-container-lowest: #FFFFFF;
+  --color-surface-container-low: #F6F2FF;
+  --color-surface-container: #F0ECFA;
+  --color-surface-container-high: #EAE6F4;
+  --color-surface-container-highest: #E4E1EE;
+  --color-on-surface: #1B1B24;
+  --color-on-surface-variant: #5E5D6E;
+  --color-outline: #777587;
+  --color-outline-variant: #E4E0F5;
+
+  --font-display: "Afacad Flux", sans-serif;
+  --font-headline: "Afacad Flux", sans-serif;
+  --font-title: "Instrument Sans", sans-serif;
+  --font-body: "Instrument Sans", sans-serif;
+  --font-label: "Instrument Sans", sans-serif;
+  --font-mono: "Source Code Pro", monospace;
+
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 20px;
+  --radius-xl: 24px;
+  --radius-2xl: 28px;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--color-surface);
+    color: var(--color-on-surface);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+.material-symbols-filled {
+  font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

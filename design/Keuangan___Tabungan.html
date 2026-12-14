@@ -1,0 +1,302 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Keuangan &amp; Tabungan — KerjaKu</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="0a09b8d299e90a99===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#3013D2',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#4A3CE8',
+        'on-primary-container': '#FFFFFF',
+        'primary-soft': '#E3DFFF',
+        'on-primary-soft': '#100069',
+        'secondary': '#5856A1',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#F2EFFF',
+        'on-secondary-container': '#130B5B',
+        'tertiary': '#7C2800',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#FFEDE7',
+        'on-tertiary-container': '#380D00',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'success': '#006D30',
+        'on-success': '#FFFFFF',
+        'success-container': '#C5FFCA',
+        'on-success-container': '#00210A',
+        'warning': '#9B4500',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFEDE5',
+        'on-warning-container': '#331200',
+        'background': '#F5F3FF',
+        'on-background': '#1B1B24',
+        'surface': '#FCF8FF',
+        'surface-dim': '#DCD8E6',
+        'surface-bright': '#FFFFFF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F6F2FF',
+        'surface-container': '#F0ECFA',
+        'surface-container-high': '#EAE6F4',
+        'surface-container-highest': '#E4E1EE',
+        'on-surface': '#1B1B24',
+        'on-surface-variant': '#5E5D6E',
+        'outline': '#777587',
+        'outline-variant': '#E4E0F5',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        '2xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        '3xl': '32px',
+      },
+      fontFamily: {
+        'display': ['"Afacad Flux"', 'sans-serif'],
+        'headline': ['"Afacad Flux"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'tap': '120ms',
+        'card-enter': '240ms',
+      },
+      transitionDelay: {
+        'tap': '0ms',
+        'card-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'tap': 'ease-out',
+        'card-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Afacad+Flux:wght@500;600;700&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen w-full max-w-md mx-auto bg-gradient-to-b from-primary-soft/60 via-warning-container/30 to-surface px-lg pt-xl pb-32 flex flex-col gap-lg relative">
+
+    <!-- Header -->
+    <header class="flex items-center justify-between gap-md">
+      <a href="../beranda/Beranda.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Kembali ke Beranda" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-container-lowest/90 backdrop-blur-md border border-surface-container-lowest text-on-surface shadow-sm">
+        <span class="material-symbols-outlined text-title-md">arrow_back</span>
+      </a>
+      <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Keuangan &amp; Hemat</h1>
+      <select id="financeMonthSelect" aria-label="Pilih bulan keuangan" class="rounded-full bg-primary-container text-on-primary-container border-0 px-md py-xs font-body text-label-sm shadow-sm focus:ring-2 focus:ring-primary">
+        <option value="des">Des 2026</option>
+        <option value="nov">Nov 2026</option>
+        <option value="okt">Okt 2026</option>
+      </select>
+    </header>
+
+    <!-- Hero Card: Sisa Uang & Target Menghemat -->
+    <section aria-label="Sisa uang dan tabungan bulan ini">
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-2xl bg-surface-container-lowest/85 backdrop-blur-md border border-surface-container-lowest p-xl shadow-sm flex flex-col gap-md">
+        <div class="flex items-center justify-between">
+          <span data-design-text-token="label-sm" class="font-body text-label-sm uppercase tracking-wider text-on-surface-variant">SISA UANG BULAN INI</span>
+          <span id="savingBadge" data-design-text-token="label-sm" class="px-sm py-xs rounded-full bg-success-container text-on-success-container font-body text-label-sm tabular-nums">54% Dihemat</span>
+        </div>
+        <div class="flex flex-col gap-xs">
+          <h2 id="netBalance" data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-on-surface tabular-nums">Rp 2.145.000</h2>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Target tabungan bulanan: Rp 2.000.000 (Tercapai)</p>
+        </div>
+        <div class="w-full h-2.5 rounded-full bg-surface-container-high overflow-hidden">
+          <div class="h-full w-4/5 rounded-full bg-primary-container"></div>
+        </div>
+      </article>
+    </section>
+
+    <!-- 2-Column Income vs Expense Cards -->
+    <section aria-label="Ringkasan uang masuk dan keluar" class="grid grid-cols-2 gap-md">
+      <div class="rounded-xl bg-surface-container-lowest/90 backdrop-blur-md border border-surface-container-lowest p-lg shadow-sm flex flex-col gap-sm">
+        <div class="flex items-center gap-xs">
+          <span class="w-7 h-7 rounded-full bg-success-container text-on-success-container flex items-center justify-center">
+            <span class="material-symbols-outlined text-body-sm">arrow_downward</span>
+          </span>
+          <span data-design-text-token="label-sm" class="font-body text-label-sm text-on-surface-variant">UANG MASUK</span>
+        </div>
+        <span id="totalIncome" data-design-text-token="headline-md" class="font-headline text-headline-md text-success tabular-nums">Rp 3.980.000</span>
+      </div>
+
+      <div class="rounded-xl bg-surface-container-lowest/90 backdrop-blur-md border border-surface-container-lowest p-lg shadow-sm flex flex-col gap-sm">
+        <div class="flex items-center gap-xs">
+          <span class="w-7 h-7 rounded-full bg-error-container text-on-error-container flex items-center justify-center">
+            <span class="material-symbols-outlined text-body-sm">arrow_upward</span>
+          </span>
+          <span data-design-text-token="label-sm" class="font-body text-label-sm text-on-surface-variant">UANG KELUAR</span>
+        </div>
+        <span id="totalExpense" data-design-text-token="headline-md" class="font-headline text-headline-md text-error tabular-nums">Rp 1.835.000</span>
+      </div>
+    </section>
+
+    <!-- Segmented Tabs: Semua / Masuk / Keluar -->
+    <section aria-label="Daftar transaksi bulanan" class="flex flex-col gap-md">
+      <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal">
+        <div role="tablist" aria-label="Filter uang masuk dan keluar" class="grid grid-cols-3 gap-xs p-xs rounded-full bg-surface-container-lowest/80 border border-outline-variant">
+          <button type="button" role="tab" data-filter="all" aria-selected="true" class="tx-tab px-md py-sm rounded-full bg-primary-container text-on-primary-container shadow-sm font-body text-label-lg">
+            Semua
+          </button>
+          <button type="button" role="tab" data-filter="in" aria-selected="false" class="tx-tab px-md py-sm rounded-full text-on-surface-variant font-body text-label-lg">
+            Masuk
+          </button>
+          <button type="button" role="tab" data-filter="out" aria-selected="false" class="tx-tab px-md py-sm rounded-full text-on-surface-variant font-body text-label-lg">
+            Keluar
+          </button>
+        </div>
+      </div>
+
+      <div id="txList" class="flex flex-col gap-md">
+        <div data-type="in" class="tx-item rounded-xl bg-surface-container-lowest/90 backdrop-blur-md border border-surface-container-lowest p-lg shadow-sm flex items-center justify-between gap-md">
+          <div class="flex items-center gap-md">
+            <div class="w-10 h-10 rounded-md bg-success-container text-on-success-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-title-md">payments</span>
+            </div>
+            <div class="flex flex-col gap-xs">
+              <span data-design-text-token="title-md" class="font-body text-title-md text-on-surface">Gaji Jam Kerja</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">1 Des 2026 • Masuk</span>
+            </div>
+          </div>
+          <span data-design-text-token="label-lg" class="font-body text-label-lg text-success tabular-nums shrink-0">+Rp 3.980.000</span>
+        </div>
+
+        <div data-type="out" class="tx-item rounded-xl bg-surface-container-lowest/90 backdrop-blur-md border border-surface-container-lowest p-lg shadow-sm flex items-center justify-between gap-md">
+          <div class="flex items-center gap-md">
+            <div class="w-10 h-10 rounded-md bg-error-container text-on-error-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-title-md">shopping_bag</span>
+            </div>
+            <div class="flex flex-col gap-xs">
+              <span data-design-text-token="title-md" class="font-body text-title-md text-on-surface">Belanja Kebutuhan</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">12 Des 2026 • Keluar</span>
+            </div>
+          </div>
+          <span data-design-text-token="label-lg" class="font-body text-label-lg text-error tabular-nums shrink-0">-Rp 850.000</span>
+        </div>
+
+        <div data-type="out" class="tx-item rounded-xl bg-surface-container-lowest/90 backdrop-blur-md border border-surface-container-lowest p-lg shadow-sm flex items-center justify-between gap-md">
+          <div class="flex items-center gap-md">
+            <div class="w-10 h-10 rounded-md bg-warning-container text-on-warning-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-title-md">local_gas_station</span>
+            </div>
+            <div class="flex flex-col gap-xs">
+              <span data-design-text-token="title-md" class="font-body text-title-md text-on-surface">Transport &amp; Bensin</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">13 Des 2026 • Keluar</span>
+            </div>
+          </div>
+          <span data-design-text-token="label-lg" class="font-body text-label-lg text-error tabular-nums shrink-0">-Rp 485.000</span>
+        </div>
+
+        <div data-type="out" class="tx-item rounded-xl bg-surface-container-lowest/90 backdrop-blur-md border border-surface-container-lowest p-lg shadow-sm flex items-center justify-between gap-md">
+          <div class="flex items-center gap-md">
+            <div class="w-10 h-10 rounded-md bg-surface-container-high text-on-surface flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-title-md">wifi</span>
+            </div>
+            <div class="flex flex-col gap-xs">
+              <span data-design-text-token="title-md" class="font-body text-title-md text-on-surface">Listrik &amp; Internet</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">14 Des 2026 • Keluar</span>
+            </div>
+          </div>
+          <span data-design-text-token="label-lg" class="font-body text-label-lg text-error tabular-nums shrink-0">-Rp 500.000</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Floating Frosted Bottom Navigation -->
+    <nav aria-label="Navigasi utama" class="fixed bottom-4 left-1/2 -translate-x-1/2 w-[calc(100%-32px)] max-w-[358px] z-40">
+      <div class="rounded-full bg-surface-container-lowest/90 backdrop-blur-xl border border-surface-container-lowest shadow-lg px-lg py-sm flex items-center justify-between">
+        <a href="../beranda/Beranda.html" class="w-11 h-11 rounded-full text-on-surface-variant hover:text-on-surface flex items-center justify-center transition-colors duration-tap ease-tap" aria-label="Beranda">
+          <span class="material-symbols-outlined text-title-md">home</span>
+        </a>
+        <a href="../jadwal-kerja/JadwalKerja.html" class="w-11 h-11 rounded-full text-on-surface-variant hover:text-on-surface flex items-center justify-center transition-colors duration-tap ease-tap" aria-label="Jadwal Kerja">
+          <span class="material-symbols-outlined text-title-md">calendar_month</span>
+        </a>
+        <a href="../beranda/Beranda.html" class="w-12 h-12 rounded-full bg-primary-container text-on-primary-container shadow-md flex items-center justify-center hover:bg-primary" aria-label="Tambah cepat">
+          <span class="material-symbols-outlined text-headline-md">add</span>
+        </a>
+        <a href="../statistik-kerja/StatistikKerja.html" class="w-11 h-11 rounded-full text-on-surface-variant hover:text-on-surface flex items-center justify-center transition-colors duration-tap ease-tap" aria-label="Statistik">
+          <span class="material-symbols-outlined text-title-md">bar_chart</span>
+        </a>
+        <a href="Keuangan.html" aria-current="page" class="w-11 h-11 rounded-full bg-primary-soft text-primary flex items-center justify-center" aria-label="Keuangan">
+          <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;">account_balance_wallet</span>
+        </a>
+      </div>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      const monthData = {
+        des: { net: 'Rp 2.145.000', income: 'Rp 3.980.000', expense: 'Rp 1.835.000', badge: '54% Dihemat' },
+        nov: { net: 'Rp 1.620.000', income: 'Rp 3.535.000', expense: 'Rp 1.915.000', badge: '46% Dihemat' },
+        okt: { net: 'Rp 1.890.000', income: 'Rp 3.735.000', expense: 'Rp 1.845.000', badge: '51% Dihemat' }
+      };
+      const monthSelect = document.getElementById('financeMonthSelect');
+      monthSelect && monthSelect.addEventListener('change', () => {
+        const d = monthData[monthSelect.value];
+        document.getElementById('netBalance').textContent = d.net;
+        document.getElementById('totalIncome').textContent = d.income;
+        document.getElementById('totalExpense').textContent = d.expense;
+        document.getElementById('savingBadge').textContent = d.badge;
+      });
+
+      const tabs = document.querySelectorAll('.tx-tab');
+      const items = document.querySelectorAll('.tx-item');
+      tabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          tabs.forEach(t => {
+            t.setAttribute('aria-selected', 'false');
+            t.className = 'tx-tab px-md py-sm rounded-full text-on-surface-variant font-body text-label-lg';
+          });
+          tab.setAttribute('aria-selected', 'true');
+          tab.className = 'tx-tab px-md py-sm rounded-full bg-primary-container text-on-primary-container shadow-sm font-body text-label-lg';
+          const filter = tab.dataset.filter;
+          items.forEach(item => {
+            item.hidden = !(filter === 'all' || item.dataset.type === filter);
+          });
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

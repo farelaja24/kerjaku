@@ -1,0 +1,268 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Statistik Jam Kerja — KerjaKu</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="0a09b8d299e90a99===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#3013D2',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#4A3CE8',
+        'on-primary-container': '#FFFFFF',
+        'primary-soft': '#E3DFFF',
+        'on-primary-soft': '#100069',
+        'secondary': '#5856A1',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#F2EFFF',
+        'on-secondary-container': '#130B5B',
+        'tertiary': '#7C2800',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#FFEDE7',
+        'on-tertiary-container': '#380D00',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'success': '#006D30',
+        'on-success': '#FFFFFF',
+        'success-container': '#C5FFCA',
+        'on-success-container': '#00210A',
+        'warning': '#9B4500',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFEDE5',
+        'on-warning-container': '#331200',
+        'background': '#F5F3FF',
+        'on-background': '#1B1B24',
+        'surface': '#FCF8FF',
+        'surface-dim': '#DCD8E6',
+        'surface-bright': '#FFFFFF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F6F2FF',
+        'surface-container': '#F0ECFA',
+        'surface-container-high': '#EAE6F4',
+        'surface-container-highest': '#E4E1EE',
+        'on-surface': '#1B1B24',
+        'on-surface-variant': '#5E5D6E',
+        'outline': '#777587',
+        'outline-variant': '#E4E0F5',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        '2xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        '3xl': '32px',
+      },
+      fontFamily: {
+        'display': ['"Afacad Flux"', 'sans-serif'],
+        'headline': ['"Afacad Flux"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'tap': '120ms',
+        'card-enter': '240ms',
+      },
+      transitionDelay: {
+        'tap': '0ms',
+        'card-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'tap': 'ease-out',
+        'card-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Afacad+Flux:wght@500;600;700&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen w-full max-w-md mx-auto bg-gradient-to-b from-primary-soft/60 via-warning-container/30 to-surface px-lg pt-xl pb-32 flex flex-col gap-lg relative">
+
+    <!-- Header -->
+    <header class="flex items-center justify-between gap-md">
+      <a href="../beranda/Beranda.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Kembali ke Beranda" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-container-lowest/90 backdrop-blur-md border border-surface-container-lowest text-on-surface shadow-sm">
+        <span class="material-symbols-outlined text-title-md">arrow_back</span>
+      </a>
+      <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Statistik Bulanan</h1>
+      <select id="statsMonthSelect" aria-label="Pilih bulan statistik" class="rounded-full bg-primary-container text-on-primary-container border-0 px-md py-xs font-body text-label-sm shadow-sm focus:ring-2 focus:ring-primary">
+        <option value="des">Des 2026</option>
+        <option value="nov">Nov 2026</option>
+        <option value="okt">Okt 2026</option>
+      </select>
+    </header>
+
+    <!-- Hero Summary Card -->
+    <section aria-label="Akumulasi jam kerja dan estimasi gaji">
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-2xl bg-surface-container-lowest/85 backdrop-blur-md border border-surface-container-lowest p-xl shadow-sm flex flex-col gap-md">
+        <div class="flex items-center justify-between">
+          <span data-design-text-token="label-sm" class="px-sm py-xs rounded-sm bg-success-container text-on-success-container font-body text-label-sm">AKUMULASI AKTIF</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Tarif: Rp 30.611/jam</span>
+        </div>
+        <div class="flex flex-col gap-xs">
+          <span id="statTotalHours" data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-on-surface tabular-nums">130,0 Jam Kerja</span>
+          <p id="statTotalSalary" data-design-text-token="headline-md" class="font-headline text-headline-md text-primary tabular-nums">Est. Gaji: Rp 3.979.430</p>
+        </div>
+      </article>
+    </section>
+
+    <!-- 2x2 Bento Stat Grid -->
+    <section aria-label="Rincian statistik kerja" class="grid grid-cols-2 gap-md">
+      <div class="rounded-xl bg-surface-container-lowest/90 backdrop-blur-md border border-surface-container-lowest p-lg shadow-sm flex flex-col gap-xs">
+        <div class="flex items-center gap-xs text-on-surface-variant">
+          <span class="material-symbols-outlined text-body-md">calendar_today</span>
+          <span data-design-text-token="label-sm" class="font-body text-label-sm uppercase">TOTAL SHIFT</span>
+        </div>
+        <span id="statShiftCount" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums">18 Hari</span>
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Dari 22 hari kerja</span>
+      </div>
+
+      <div class="rounded-xl bg-surface-container-lowest/90 backdrop-blur-md border border-surface-container-lowest p-lg shadow-sm flex flex-col gap-xs">
+        <div class="flex items-center gap-xs text-on-surface-variant">
+          <span class="material-symbols-outlined text-body-md">av_timer</span>
+          <span data-design-text-token="label-sm" class="font-body text-label-sm uppercase">RATA-RATA</span>
+        </div>
+        <span id="statAvgHours" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums">7,2 Jam</span>
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Per hari masuk</span>
+      </div>
+
+      <div class="rounded-xl bg-surface-container-lowest/90 backdrop-blur-md border border-surface-container-lowest p-lg shadow-sm flex flex-col gap-xs">
+        <div class="flex items-center gap-xs text-on-surface-variant">
+          <span class="material-symbols-outlined text-body-md">payments</span>
+          <span data-design-text-token="label-sm" class="font-body text-label-sm uppercase">TARIF / JAM</span>
+        </div>
+        <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums">Rp 30.611</span>
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Upah pokok per jam</span>
+      </div>
+
+      <div class="rounded-xl bg-surface-container-lowest/90 backdrop-blur-md border border-surface-container-lowest p-lg shadow-sm flex flex-col gap-xs">
+        <div class="flex items-center gap-xs text-on-surface-variant">
+          <span class="material-symbols-outlined text-body-md">flag</span>
+          <span data-design-text-token="label-sm" class="font-body text-label-sm uppercase">TARGET BULAN</span>
+        </div>
+        <span id="statTarget" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums">81%</span>
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-success tabular-nums">Dari 160 jam</span>
+      </div>
+    </section>
+
+    <!-- 6-Month Bar Trend -->
+    <section aria-label="Grafik tren jam kerja 6 bulan" class="rounded-xl bg-surface-container-lowest/90 backdrop-blur-md border border-surface-container-lowest p-lg shadow-sm flex flex-col gap-md">
+      <div class="flex items-center justify-between">
+        <h2 data-design-text-token="title-md" class="font-body text-title-md text-on-surface">Tren Jam Kerja (6 Bulan)</h2>
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Jam / bln</span>
+      </div>
+      <div class="grid grid-cols-6 gap-sm items-end h-32 pt-md">
+        <div class="flex flex-col items-center gap-xs h-full justify-end">
+          <span data-design-text-token="label-sm" class="font-body text-label-sm text-on-surface-variant tabular-nums">108</span>
+          <div class="w-full rounded-t-md bg-primary-soft h-16"></div>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Jul</span>
+        </div>
+        <div class="flex flex-col items-center gap-xs h-full justify-end">
+          <span data-design-text-token="label-sm" class="font-body text-label-sm text-on-surface-variant tabular-nums">114</span>
+          <div class="w-full rounded-t-md bg-primary-soft h-20"></div>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Agu</span>
+        </div>
+        <div class="flex flex-col items-center gap-xs h-full justify-end">
+          <span data-design-text-token="label-sm" class="font-body text-label-sm text-on-surface-variant tabular-nums">112</span>
+          <div class="w-full rounded-t-md bg-primary-soft h-20"></div>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Sep</span>
+        </div>
+        <div class="flex flex-col items-center gap-xs h-full justify-end">
+          <span data-design-text-token="label-sm" class="font-body text-label-sm text-on-surface-variant tabular-nums">122</span>
+          <div class="w-full rounded-t-md bg-primary-soft h-24"></div>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Okt</span>
+        </div>
+        <div class="flex flex-col items-center gap-xs h-full justify-end">
+          <span data-design-text-token="label-sm" class="font-body text-label-sm text-on-surface-variant tabular-nums">115</span>
+          <div class="w-full rounded-t-md bg-primary-soft h-20"></div>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Nov</span>
+        </div>
+        <div class="flex flex-col items-center gap-xs h-full justify-end">
+          <span data-design-text-token="label-sm" class="font-body text-label-sm text-primary tabular-nums">130</span>
+          <div class="w-full rounded-t-md bg-primary-container h-28 shadow-sm"></div>
+          <span data-design-text-token="label-sm" class="font-body text-label-sm text-primary">Des</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Floating Frosted Bottom Navigation -->
+    <nav aria-label="Navigasi utama" class="fixed bottom-4 left-1/2 -translate-x-1/2 w-[calc(100%-32px)] max-w-[358px] z-40">
+      <div class="rounded-full bg-surface-container-lowest/90 backdrop-blur-xl border border-surface-container-lowest shadow-lg px-lg py-sm flex items-center justify-between">
+        <a href="../beranda/Beranda.html" class="w-11 h-11 rounded-full text-on-surface-variant hover:text-on-surface flex items-center justify-center transition-colors duration-tap ease-tap" aria-label="Beranda">
+          <span class="material-symbols-outlined text-title-md">home</span>
+        </a>
+        <a href="../jadwal-kerja/JadwalKerja.html" class="w-11 h-11 rounded-full text-on-surface-variant hover:text-on-surface flex items-center justify-center transition-colors duration-tap ease-tap" aria-label="Jadwal Kerja">
+          <span class="material-symbols-outlined text-title-md">calendar_month</span>
+        </a>
+        <a href="../beranda/Beranda.html" class="w-12 h-12 rounded-full bg-primary-container text-on-primary-container shadow-md flex items-center justify-center hover:bg-primary" aria-label="Tambah cepat">
+          <span class="material-symbols-outlined text-headline-md">add</span>
+        </a>
+        <a href="StatistikKerja.html" aria-current="page" class="w-11 h-11 rounded-full bg-primary-soft text-primary flex items-center justify-center" aria-label="Statistik">
+          <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;">bar_chart</span>
+        </a>
+        <a href="../keuangan/Keuangan.html" class="w-11 h-11 rounded-full text-on-surface-variant hover:text-on-surface flex items-center justify-center transition-colors duration-tap ease-tap" aria-label="Keuangan">
+          <span class="material-symbols-outlined text-title-md">account_balance_wallet</span>
+        </a>
+      </div>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      const data = {
+        des: { hours: '130,0 Jam Kerja', salary: 'Est. Gaji: Rp 3.979.430', shifts: '18 Hari', avg: '7,2 Jam', target: '81%' },
+        nov: { hours: '115,5 Jam Kerja', salary: 'Est. Gaji: Rp 3.535.571', shifts: '16 Hari', avg: '7,2 Jam', target: '72%' },
+        okt: { hours: '122,0 Jam Kerja', salary: 'Est. Gaji: Rp 3.734.542', shifts: '17 Hari', avg: '7,2 Jam', target: '76%' }
+      };
+      const select = document.getElementById('statsMonthSelect');
+      select && select.addEventListener('change', () => {
+        const d = data[select.value];
+        document.getElementById('statTotalHours').textContent = d.hours;
+        document.getElementById('statTotalSalary').textContent = d.salary;
+        document.getElementById('statShiftCount').textContent = d.shifts;
+        document.getElementById('statAvgHours').textContent = d.avg;
+        document.getElementById('statTarget').textContent = d.target;
+      });
+    })();
+  </script>
+
+
+</body></html>

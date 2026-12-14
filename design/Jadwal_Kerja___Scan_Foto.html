@@ -1,0 +1,398 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jadwal Kerja — KerjaKu</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="0a09b8d299e90a99===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#3013D2',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#4A3CE8',
+        'on-primary-container': '#FFFFFF',
+        'primary-soft': '#E3DFFF',
+        'on-primary-soft': '#100069',
+        'secondary': '#5856A1',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#F2EFFF',
+        'on-secondary-container': '#130B5B',
+        'tertiary': '#7C2800',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#FFEDE7',
+        'on-tertiary-container': '#380D00',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'success': '#006D30',
+        'on-success': '#FFFFFF',
+        'success-container': '#C5FFCA',
+        'on-success-container': '#00210A',
+        'warning': '#9B4500',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFEDE5',
+        'on-warning-container': '#331200',
+        'background': '#F5F3FF',
+        'on-background': '#1B1B24',
+        'surface': '#FCF8FF',
+        'surface-dim': '#DCD8E6',
+        'surface-bright': '#FFFFFF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F6F2FF',
+        'surface-container': '#F0ECFA',
+        'surface-container-high': '#EAE6F4',
+        'surface-container-highest': '#E4E1EE',
+        'on-surface': '#1B1B24',
+        'on-surface-variant': '#5E5D6E',
+        'outline': '#777587',
+        'outline-variant': '#E4E0F5',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        '2xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        '3xl': '32px',
+      },
+      fontFamily: {
+        'display': ['"Afacad Flux"', 'sans-serif'],
+        'headline': ['"Afacad Flux"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'tap': '120ms',
+        'card-enter': '240ms',
+      },
+      transitionDelay: {
+        'tap': '0ms',
+        'card-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'tap': 'ease-out',
+        'card-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Afacad+Flux:wght@500;600;700&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen w-full max-w-md mx-auto bg-gradient-to-b from-primary-soft/60 via-warning-container/30 to-surface px-lg pt-xl pb-32 flex flex-col gap-lg relative">
+
+    <!-- Top Contextual Header -->
+    <header class="flex items-center justify-between gap-md">
+      <a href="../beranda/Beranda.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Kembali ke Beranda" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-container-lowest/90 backdrop-blur-md border border-surface-container-lowest text-on-surface shadow-sm">
+        <span class="material-symbols-outlined text-title-md">arrow_back</span>
+      </a>
+      <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Jadwal Kerja</h1>
+      <div class="flex items-center gap-xs">
+        <button type="button" aria-label="Bulan sebelumnya" class="w-9 h-9 rounded-full bg-surface-container-lowest/90 border border-surface-container-lowest text-on-surface flex items-center justify-center shadow-sm">
+          <span class="material-symbols-outlined text-body-md">chevron_left</span>
+        </button>
+        <button type="button" aria-label="Bulan berikutnya" class="w-9 h-9 rounded-full bg-surface-container-lowest/90 border border-surface-container-lowest text-on-surface flex items-center justify-center shadow-sm">
+          <span class="material-symbols-outlined text-body-md">chevron_right</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Month Summary Row -->
+    <div class="flex items-center justify-between gap-md px-xs">
+      <span data-design-text-token="title-md" class="font-body text-title-md text-on-surface">Desember 2026</span>
+      <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">18 hari ditandai • 130 jam</span>
+    </div>
+
+    <!-- Frosted Calendar Card -->
+    <section aria-label="Kalender jadwal kerja bulanan">
+      <div class="rounded-2xl bg-surface-container-lowest/85 backdrop-blur-md border border-surface-container-lowest p-lg shadow-sm flex flex-col gap-md">
+        <div class="grid grid-cols-7 gap-xs text-center">
+          <span data-design-text-token="label-sm" class="font-body text-label-sm text-on-surface-variant">MIN</span>
+          <span data-design-text-token="label-sm" class="font-body text-label-sm text-on-surface-variant">SEN</span>
+          <span data-design-text-token="label-sm" class="font-body text-label-sm text-on-surface-variant">SEL</span>
+          <span data-design-text-token="label-sm" class="font-body text-label-sm text-on-surface-variant">RAB</span>
+          <span data-design-text-token="label-sm" class="font-body text-label-sm text-on-surface-variant">KAM</span>
+          <span data-design-text-token="label-sm" class="font-body text-label-sm text-on-surface-variant">JUM</span>
+          <span data-design-text-token="label-sm" class="font-body text-label-sm text-on-surface-variant">SAB</span>
+        </div>
+
+        <div id="calendarGrid" class="grid grid-cols-7 gap-y-sm gap-x-xs text-center">
+          <!-- Nov 29-30 muted -->
+          <span class="py-xs text-body-sm text-on-surface-variant">29</span>
+          <span class="py-xs text-body-sm text-on-surface-variant">30</span>
+          <!-- Dec 1-5 -->
+          <button type="button" data-day="1" class="cal-day flex flex-col items-center gap-xs py-xs rounded-md">
+            <span class="w-8 h-8 rounded-full flex items-center justify-center text-body-md tabular-nums">1</span>
+            <span class="w-1.5 h-1.5 rounded-full bg-success"></span>
+          </button>
+          <button type="button" data-day="2" class="cal-day flex flex-col items-center gap-xs py-xs rounded-md">
+            <span class="w-8 h-8 rounded-full flex items-center justify-center text-body-md tabular-nums">2</span>
+            <span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span>
+          </button>
+          <button type="button" data-day="3" class="cal-day flex flex-col items-center gap-xs py-xs rounded-md">
+            <span class="w-8 h-8 rounded-full flex items-center justify-center text-body-md tabular-nums">3</span>
+            <span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span>
+          </button>
+          <button type="button" data-day="4" class="cal-day flex flex-col items-center gap-xs py-xs rounded-md">
+            <span class="w-8 h-8 rounded-full flex items-center justify-center text-body-md tabular-nums">4</span>
+            <span class="w-1.5 h-1.5 rounded-full bg-success"></span>
+          </button>
+          <button type="button" data-day="5" class="cal-day flex flex-col items-center gap-xs py-xs rounded-md">
+            <span class="w-8 h-8 rounded-full flex items-center justify-center text-body-md tabular-nums">5</span>
+            <span class="w-1.5 h-1.5 rounded-full bg-warning"></span>
+          </button>
+
+          <!-- Dec 6-12 -->
+          <span class="py-xs text-body-md text-on-surface-variant tabular-nums">6</span>
+          <button type="button" data-day="7" class="cal-day flex flex-col items-center gap-xs py-xs rounded-md">
+            <span class="w-8 h-8 rounded-full flex items-center justify-center text-body-md tabular-nums">7</span>
+            <span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span>
+          </button>
+          <button type="button" data-day="8" class="cal-day flex flex-col items-center gap-xs py-xs rounded-md">
+            <span class="w-8 h-8 rounded-full flex items-center justify-center text-body-md tabular-nums">8</span>
+            <span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span>
+          </button>
+          <button type="button" data-day="9" class="cal-day flex flex-col items-center gap-xs py-xs rounded-md">
+            <span class="w-8 h-8 rounded-full flex items-center justify-center text-body-md tabular-nums">9</span>
+            <span class="w-1.5 h-1.5 rounded-full bg-success"></span>
+          </button>
+          <span class="py-xs text-body-md text-on-surface-variant tabular-nums">10</span>
+          <button type="button" data-day="11" class="cal-day flex flex-col items-center gap-xs py-xs rounded-md">
+            <span class="w-8 h-8 rounded-full flex items-center justify-center text-body-md tabular-nums">11</span>
+            <span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span>
+          </button>
+          <button type="button" data-day="12" class="cal-day flex flex-col items-center gap-xs py-xs rounded-md">
+            <span class="w-8 h-8 rounded-full flex items-center justify-center text-body-md tabular-nums">12</span>
+            <span class="w-1.5 h-1.5 rounded-full bg-warning"></span>
+          </button>
+
+          <!-- Dec 13-19 -->
+          <span class="py-xs text-body-md text-on-surface-variant tabular-nums">13</span>
+          <button type="button" data-day="14" class="cal-day flex flex-col items-center gap-xs py-xs rounded-md">
+            <span class="w-8 h-8 rounded-full bg-primary-container text-on-primary-container font-label text-label-lg flex items-center justify-center tabular-nums shadow-sm">14</span>
+            <span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span>
+          </button>
+          <button type="button" data-day="15" class="cal-day flex flex-col items-center gap-xs py-xs rounded-md">
+            <span class="w-8 h-8 rounded-full flex items-center justify-center text-body-md tabular-nums">15</span>
+            <span class="w-1.5 h-1.5 rounded-full bg-success"></span>
+          </button>
+          <button type="button" data-day="16" class="cal-day flex flex-col items-center gap-xs py-xs rounded-md">
+            <span class="w-8 h-8 rounded-full flex items-center justify-center text-body-md tabular-nums">16</span>
+            <span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span>
+          </button>
+          <button type="button" data-day="17" class="cal-day flex flex-col items-center gap-xs py-xs rounded-md">
+            <span class="w-8 h-8 rounded-full flex items-center justify-center text-body-md tabular-nums">17</span>
+            <span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span>
+          </button>
+          <button type="button" data-day="18" class="cal-day flex flex-col items-center gap-xs py-xs rounded-md">
+            <span class="w-8 h-8 rounded-full flex items-center justify-center text-body-md tabular-nums">18</span>
+            <span class="w-1.5 h-1.5 rounded-full bg-success"></span>
+          </button>
+          <button type="button" data-day="19" class="cal-day flex flex-col items-center gap-xs py-xs rounded-md">
+            <span class="w-8 h-8 rounded-full flex items-center justify-center text-body-md tabular-nums">19</span>
+            <span class="w-1.5 h-1.5 rounded-full bg-warning"></span>
+          </button>
+
+          <!-- Dec 20-26 -->
+          <span class="py-xs text-body-md text-on-surface-variant tabular-nums">20</span>
+          <button type="button" data-day="21" class="cal-day flex flex-col items-center gap-xs py-xs rounded-md">
+            <span class="w-8 h-8 rounded-full flex items-center justify-center text-body-md tabular-nums">21</span>
+            <span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span>
+          </button>
+          <button type="button" data-day="22" class="cal-day flex flex-col items-center gap-xs py-xs rounded-md">
+            <span class="w-8 h-8 rounded-full flex items-center justify-center text-body-md tabular-nums">22</span>
+            <span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span>
+          </button>
+          <button type="button" data-day="23" class="cal-day flex flex-col items-center gap-xs py-xs rounded-md">
+            <span class="w-8 h-8 rounded-full flex items-center justify-center text-body-md tabular-nums">23</span>
+            <span class="w-1.5 h-1.5 rounded-full bg-success"></span>
+          </button>
+          <span class="py-xs text-body-md text-on-surface-variant tabular-nums">24</span>
+          <span class="py-xs text-body-md text-on-surface-variant tabular-nums">25</span>
+          <button type="button" data-day="26" class="cal-day flex flex-col items-center gap-xs py-xs rounded-md">
+            <span class="w-8 h-8 rounded-full flex items-center justify-center text-body-md tabular-nums">26</span>
+            <span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span>
+          </button>
+
+          <!-- Dec 27-31 -->
+          <span class="py-xs text-body-md text-on-surface-variant tabular-nums">27</span>
+          <button type="button" data-day="28" class="cal-day flex flex-col items-center gap-xs py-xs rounded-md">
+            <span class="w-8 h-8 rounded-full flex items-center justify-center text-body-md tabular-nums">28</span>
+            <span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span>
+          </button>
+          <button type="button" data-day="29" class="cal-day flex flex-col items-center gap-xs py-xs rounded-md">
+            <span class="w-8 h-8 rounded-full flex items-center justify-center text-body-md tabular-nums">29</span>
+            <span class="w-1.5 h-1.5 rounded-full bg-success"></span>
+          </button>
+          <button type="button" data-day="30" class="cal-day flex flex-col items-center gap-xs py-xs rounded-md">
+            <span class="w-8 h-8 rounded-full flex items-center justify-center text-body-md tabular-nums">30</span>
+            <span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span>
+          </button>
+          <span class="py-xs text-body-md text-on-surface-variant tabular-nums">31</span>
+          <span class="py-xs text-body-sm text-on-surface-variant">1</span>
+          <span class="py-xs text-body-sm text-on-surface-variant">2</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Scan Foto Jadwal Card -->
+    <section aria-label="Pindai foto jadwal kerja">
+      <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-xl bg-surface-container-lowest/90 backdrop-blur-md border border-surface-container-lowest p-lg shadow-sm flex items-center justify-between gap-md">
+        <div class="flex items-center gap-md min-w-0">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCA_1w7Pq-NzmVtOU4VPOzcutt9knzW9dgRQIQZxxUj25yaG5-1XwfZ3pJY1qaCVN0Y9ZFUxemQq-Pk4SKEpA8dzavAT2kErlKVIemoU7s7p3_fgJ3m3ynaXJOiyKevqgLdy54ZypnEMecCvpUZ_36yBl9kB-KKQ0NOuAr2p1kObilQaKLoJL7KzvLIEEr-c2GgC_GTq5wV3yNH_CjntBJSTYGAPjVbCsWeqfN3n1mmWK2ejKFD" alt="Contoh foto jadwal kerja mingguan" class="w-14 h-14 rounded-md object-cover border border-outline-variant shrink-0" data-stitch-original-src="9cefe23434d1603e===../../images/jadwal_kertas.jpg">
+          <div class="flex flex-col gap-xs min-w-0">
+            <h2 data-design-text-token="title-md" class="font-body text-title-md text-on-surface">Foto Jadwal Terdeteksi</h2>
+            <p id="scanStatusText" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">18 tanggal otomatis ditandai dari foto mingguan &amp; bulanan.</p>
+          </div>
+        </div>
+        <button id="scanPhotoBtn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center gap-xs px-md py-sm rounded-full bg-primary-container text-on-primary-container shadow-sm shrink-0 hover:bg-primary">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">add_a_photo</span>
+          <span data-design-text-token="label-sm" class="font-body text-label-sm">Scan</span>
+        </button>
+      </article>
+    </section>
+
+    <!-- Timeline Daftar Shift -->
+    <section aria-label="Daftar shift tanggal terpilih" class="flex flex-col gap-md">
+      <div class="flex items-center justify-between">
+        <span id="selectedDateHeader" data-design-text-token="label-lg" class="font-body text-label-lg uppercase text-on-surface">SENIN, 14 DESEMBER 2026</span>
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Hari ini</span>
+      </div>
+
+      <div class="flex items-center gap-md">
+        <span class="w-4 h-4 rounded-full border-2 border-primary-container bg-surface-container-lowest shrink-0"></span>
+        <div class="flex-1 rounded-xl bg-surface-container-lowest/90 backdrop-blur-md border border-surface-container-lowest p-lg shadow-sm flex items-center justify-between gap-md">
+          <div class="flex items-center gap-md">
+            <div class="w-10 h-10 rounded-md bg-primary-soft text-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-title-md">wb_sunny</span>
+            </div>
+            <div class="flex flex-col gap-xs">
+              <span id="detailTitle" data-design-text-token="title-md" class="font-body text-title-md text-on-surface">Shift Pagi</span>
+              <span id="detailTime" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">08:00 – 16:30 • 8,5 jam</span>
+            </div>
+          </div>
+          <div class="flex flex-col items-end shrink-0">
+            <span id="detailPay" data-design-text-token="label-lg" class="font-body text-label-lg text-on-surface tabular-nums">Rp 260.194</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">30.611/jam</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between pt-sm">
+        <span data-design-text-token="label-lg" class="font-body text-label-lg uppercase text-on-surface">SELASA, 15 DESEMBER 2026</span>
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Terjadwal</span>
+      </div>
+
+      <div class="flex items-center gap-md">
+        <span class="w-4 h-4 rounded-full border-2 border-success bg-surface-container-lowest shrink-0"></span>
+        <div class="flex-1 rounded-xl bg-surface-container-lowest/90 backdrop-blur-md border border-surface-container-lowest p-lg shadow-sm flex items-center justify-between gap-md">
+          <div class="flex items-center gap-md">
+            <div class="w-10 h-10 rounded-md bg-success-container text-on-success-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-title-md">partly_cloudy_day</span>
+            </div>
+            <div class="flex flex-col gap-xs">
+              <span data-design-text-token="title-md" class="font-body text-title-md text-on-surface">Shift Siang</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">13:00 – 21:00 • 8,0 jam</span>
+            </div>
+          </div>
+          <div class="flex flex-col items-end shrink-0">
+            <span data-design-text-token="label-lg" class="font-body text-label-lg text-on-surface tabular-nums">Rp 244.888</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">30.611/jam</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Floating Frosted Bottom Navigation -->
+    <nav aria-label="Navigasi utama" class="fixed bottom-4 left-1/2 -translate-x-1/2 w-[calc(100%-32px)] max-w-[358px] z-40">
+      <div class="rounded-full bg-surface-container-lowest/90 backdrop-blur-xl border border-surface-container-lowest shadow-lg px-lg py-sm flex items-center justify-between">
+        <a href="../beranda/Beranda.html" class="w-11 h-11 rounded-full text-on-surface-variant hover:text-on-surface flex items-center justify-center transition-colors duration-tap ease-tap" aria-label="Beranda">
+          <span class="material-symbols-outlined text-title-md">home</span>
+        </a>
+        <a href="JadwalKerja.html" aria-current="page" class="w-11 h-11 rounded-full bg-primary-soft text-primary flex items-center justify-center" aria-label="Jadwal Kerja">
+          <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;">calendar_month</span>
+        </a>
+        <a href="../beranda/Beranda.html" class="w-12 h-12 rounded-full bg-primary-container text-on-primary-container shadow-md flex items-center justify-center hover:bg-primary" aria-label="Tambah cepat">
+          <span class="material-symbols-outlined text-headline-md">add</span>
+        </a>
+        <a href="../statistik-kerja/StatistikKerja.html" class="w-11 h-11 rounded-full text-on-surface-variant hover:text-on-surface flex items-center justify-center transition-colors duration-tap ease-tap" aria-label="Statistik">
+          <span class="material-symbols-outlined text-title-md">bar_chart</span>
+        </a>
+        <a href="../keuangan/Keuangan.html" class="w-11 h-11 rounded-full text-on-surface-variant hover:text-on-surface flex items-center justify-center transition-colors duration-tap ease-tap" aria-label="Keuangan">
+          <span class="material-symbols-outlined text-title-md">account_balance_wallet</span>
+        </a>
+      </div>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      const days = document.querySelectorAll('.cal-day');
+      const header = document.getElementById('selectedDateHeader');
+      const detailTitle = document.getElementById('detailTitle');
+      const detailTime = document.getElementById('detailTime');
+      const detailPay = document.getElementById('detailPay');
+      const scanBtn = document.getElementById('scanPhotoBtn');
+      const scanStatus = document.getElementById('scanStatusText');
+
+      days.forEach(btn => {
+        btn.addEventListener('click', () => {
+          days.forEach(d => {
+            const span = d.querySelector('span:first-child');
+            span.className = 'w-8 h-8 rounded-full flex items-center justify-center text-body-md tabular-nums';
+          });
+          const activeSpan = btn.querySelector('span:first-child');
+          activeSpan.className = 'w-8 h-8 rounded-full bg-primary-container text-on-primary-container font-label text-label-lg flex items-center justify-center tabular-nums shadow-sm';
+          const day = btn.dataset.day;
+          header.textContent = `${day} DESEMBER 2026`;
+          const isEvening = Number(day) % 3 === 0;
+          detailTitle.textContent = isEvening ? 'Shift Siang' : 'Shift Pagi';
+          detailTime.textContent = isEvening ? '13:00 – 21:00 • 8,0 jam' : '08:00 – 16:30 • 8,5 jam';
+          detailPay.textContent = isEvening ? 'Rp 244.888' : 'Rp 260.194';
+        });
+      });
+
+      scanBtn && scanBtn.addEventListener('click', () => {
+        scanStatus.textContent = 'Foto jadwal baru berhasil dianalisis — semua tanggal kerja diperbarui!';
+      });
+    })();
+  </script>
+
+
+</body></html>
